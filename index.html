@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div>
+    <div>calculator ui</div>
+
+    <div class="calculator">
+      <!-- <div class="display">0</div> -->
+      <input type="text" class="display" placeholder="0">
+
+      <div class="buttons">
+        <button class="clear">C</button>
+        <button>/</button>
+        <button>*</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">-</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="operator">+</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+
+        <button>0</button>
+        <button class="equal">=</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const display = document.querySelector('.display');
+    const buttons = document.querySelectorAll('.buttons button');
+
+    let currentInput = "";
+    console.log("Button clicked:", display); // Debugging line
+
+
+    // ITERATE OVER ALL BUTTONS
+    buttons.forEach(button => {
+      // ADD CLICK EVENT TO EACH BUTTON TO L
+      button.addEventListener('click', () => {
+        // GET THE VALUE OF THE CLICKED BUTTON
+        const value = button.textContent;
+
+        console.log("Button clicked:", value); // Debugging line
+        // CHECK IF THE CLICKED BUTTON IS "C" (CLEAR)
+        if (value === 'C') {
+          // IF "C" IS CLICKED, CLEAR THE CURRENT INPUT AND THE DISPLAY
+          currentInput = "";
+          // CLEAR THE DISPLAY
+          display.value = "";
+        }
+        // CHECK IF THE CLICKED BUTTON IS "=" (EQUALS)
+        else if (value === '=') {
+          // IF "=" IS CLICKED, EVALUATE THE CURRENT INPUT AS A MATH EXPRESSION
+          try {
+            // EVALUATE THE CURRENT INPUT AND CONVERT IT TO A STRING
+            currentInput = eval(currentInput).toString();
+            // UPDATE THE DISPLAY WITH THE RESULT
+            display.value = currentInput;
+            // IF THERE IS AN ERROR IN THE EVALUATION (LIKE INVALID INPUT), CATCH THE ERROR AND DISPLAY "Error"
+          } catch {
+            display.value = "Error";
+            currentInput = "";
+          }
+        }
+        // IF THE CLICKED BUTTON IS NEITHER "C" NOR "=", ADD ITS VALUE TO THE CURRENT INPUT AND UPDATE THE DISPLAY
+        else {
+          currentInput += value;
+          display.value = currentInput;
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
+
